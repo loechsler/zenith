@@ -1,6 +1,8 @@
 name: zenith
 
 include:
+  - path: ./composes/cloudflared.yaml
+    project_directory: .
   - path: ./composes/nginx.yaml
     project_directory: .
   - path: ./composes/php.yaml
