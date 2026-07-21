@@ -1,0 +1,11 @@
+services:
+  php:
+    build:
+      context: ./containers/php
+    container_name: php
+    restart: always
+    volumes:
+      - ./vhosts/default/public:/var/www/default/public
+      - ./containers/php/config:/usr/local/etc/php/conf.d
+    networks:
+      - private_network

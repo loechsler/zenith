@@ -2,7 +2,12 @@ name: zenith
 
 include:
   - path: ./composes/nginx.yaml
+    project_directory: .
+  - path: ./composes/php.yaml
+    project_directory: .
 
 networks:
   public_network:
     name: public_network
+  private_network:
+    name: private_network
