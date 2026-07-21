@@ -1,0 +1,21 @@
+services:
+  postgresql:
+    build:
+      context: ./containers/postgresql
+    container_name: postgresql
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_ROOT_PASSWORD}
+      POSTGRES_DB: postgres
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      DB_NAME: ${DB_NAME}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - ./containers/postgresql/data:/var/lib/postgresql/data
+      - ./scripts:/docker-entrypoint-initdb.d
+      - ./containers/postgresql/config:/etc/postgresql
+    networks:
+      - private_network

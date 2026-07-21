@@ -1,7 +1,18 @@
+# Environment secrets
 .env
+
+# macOS
 .DS_Store
+
+# Runtime logs
 logs/
+
+# Postgres data (volume persistente)
+containers/postgresql/data/
 
 # Only track vhosts/default
 vhosts/*
 !vhosts/default/
+
+# Node modules (caso tenha projetos com npm)
+node_modules/
