@@ -1,0 +1,9 @@
+services:
+  logrotate:
+    build:
+      context: ./containers/logrotate
+    container_name: logrotate
+    restart: always
+    network_mode: none
+    volumes:
+      - ./logs:/logs

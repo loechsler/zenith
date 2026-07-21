@@ -9,6 +9,8 @@ include:
     project_directory: .
   - path: ./composes/postgresql.yaml
     project_directory: .
+  - path: ./composes/logrotate.yaml
+    project_directory: .
 
 networks:
   public_network:

@@ -18,5 +18,8 @@ vhosts/*
 containers/nginx/conf.d/*
 !containers/nginx/conf.d/default.conf
 
+# Ignore projects
+projects/
+
 # Node modules (caso tenha projetos com npm)
 node_modules/
