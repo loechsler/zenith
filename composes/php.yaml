@@ -7,5 +7,6 @@ services:
     volumes:
       - ./vhosts/default/public:/var/www/default/public
       - ./containers/php/config:/usr/local/etc/php/conf.d
+      - ./logs/php:/var/log/php
     networks:
       - private_network

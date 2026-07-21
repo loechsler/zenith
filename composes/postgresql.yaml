@@ -17,5 +17,6 @@ services:
       - ./containers/postgresql/data:/var/lib/postgresql/data
       - ./scripts:/docker-entrypoint-initdb.d
       - ./containers/postgresql/config:/etc/postgresql
+      - ./logs/postgresql:/var/log/postgresql
     networks:
       - private_network

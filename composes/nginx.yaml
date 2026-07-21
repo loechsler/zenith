@@ -10,6 +10,7 @@ services:
     volumes:
       - ./vhosts/default/public:/var/www/default/public
       - ./containers/nginx/conf.d:/etc/nginx/conf.d
+      - ./logs/nginx:/var/log/nginx
     networks:
       - public_network
       - private_network
