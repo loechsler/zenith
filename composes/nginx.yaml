@@ -1,0 +1,14 @@
+services:
+  nginx:
+    build:
+      context: ../containers/nginx
+    container_name: nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ../vhosts/default/public:/var/www/default/public
+      - ../containers/nginx/conf.d:/etc/nginx/conf.d
+    networks:
+      - public_network

@@ -1,0 +1,8 @@
+name: zenith
+
+include:
+  - path: ./composes/nginx.yaml
+
+networks:
+  public_network:
+    name: public_network
