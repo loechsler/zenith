@@ -1,4 +1,5 @@
-FROM cloudflare/cloudflared:latest AS upstream
+# Patch fixado: o tunnel roda com --no-autoupdate, então só atualiza via rebuild.
+FROM cloudflare/cloudflared:2026.12.1 AS upstream
 
 FROM debian:12-slim
 

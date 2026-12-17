@@ -1,4 +1,5 @@
-FROM php:8.5-fpm-bookworm
+# Patch fixado: tag flutuante 8.5 pode ficar presa a uma versão vulnerável.
+FROM php:8.5.13-fpm-bookworm
 
 # Remove /var/www/html herdado da imagem oficial e fixa /var/www como diretório de trabalho.
 # Sem isso, o bind mount pode propagar a pasta html para o host, poluindo www/.
@@ -34,3 +35,10 @@ RUN docker-php-ext-install -j$(nproc) \
     intl \
     mbstring \
     curl
+
+# Garante que a extensão pdo_pgsql seja carregada (PHP 8.5 pode não criar o ini automaticamente)
+RUN docker-php-ext-enable pdo_pgsql
+
+# Pool config do PHP-FPM — copia para /usr/local/etc/php-fpm.d/
+# (a montagem de config/ é em conf.d/, que o PHP-FPM não lê)
+COPY config/www.conf /usr/local/etc/php-fpm.d/www.conf

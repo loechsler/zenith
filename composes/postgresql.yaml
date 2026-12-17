@@ -14,9 +14,16 @@ services:
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - ./containers/postgresql/data:/var/lib/postgresql/data
+      - pgdata:/var/lib/postgresql
       - ./scripts:/docker-entrypoint-initdb.d
       - ./containers/postgresql/config:/etc/postgresql
       - ./logs/postgresql:/var/log/postgresql
     networks:
       - private_network
+    command:
+      - postgres
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
+
+volumes:
+  pgdata:

@@ -6,7 +6,15 @@ services:
     restart: always
     volumes:
       - ./vhosts/default/public:/var/www/default/public
+      - ./vhosts/entregas.floripa.br:/var/www/entregas.floripa.br:ro
+      - ./vhosts/xza.com.br:/var/www/xza.com.br:ro
       - ./containers/php/config:/usr/local/etc/php/conf.d
       - ./logs/php:/var/log/php
+    environment:
+      GOOGLE_PLACES_API_KEY: ${GOOGLE_PLACES_API_KEY:-}
+      JWT_SECRET: ${JWT_SECRET:-floripa-entregas-jwt-secret-dev}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      DB_NAME: ${DB_NAME}
     networks:
       - private_network

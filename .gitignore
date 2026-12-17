@@ -14,9 +14,11 @@ containers/postgresql/data/
 vhosts/*
 !vhosts/default/
 
-# Only track default.conf in nginx conf.d
+# Only track os confs de vhost usados pelo nginx
 containers/nginx/conf.d/*
 !containers/nginx/conf.d/default.conf
+!containers/nginx/conf.d/entregas.floripa.br.conf
+!containers/nginx/conf.d/xza.com.br.conf
 
 # Ignore projects
 projects/

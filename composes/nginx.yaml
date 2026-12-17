@@ -9,7 +9,10 @@ services:
       - "443:443"
     volumes:
       - ./vhosts/default/public:/var/www/default/public
+      - ./vhosts/entregas.floripa.br/public:/var/www/entregas.floripa.br/public
+      - ./vhosts/xza.com.br/public:/var/www/xza.com.br/public
       - ./containers/nginx/conf.d:/etc/nginx/conf.d
+      - ./containers/nginx/snippets:/etc/nginx/snippets
       - ./logs/nginx:/var/log/nginx
     networks:
       - public_network
