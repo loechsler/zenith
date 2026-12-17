@@ -4,7 +4,7 @@ Ambiente de produção/desenvolvimento em Docker com Nginx (Brotli), PHP-FPM, Po
 
 ## Serviços
 - **nginx**: Servidor web 1.30.9 com compressão Brotli
-- **php**: PHP-FPM 8.5.13 com suporte a GD, ZIP, PostgreSQL e MySQL
+- **php**: PHP-FPM 8.5.14 com suporte a GD, ZIP, PostgreSQL e MySQL
 - **postgresql**: PostgreSQL 18.7 com init script parametrizado
 - **cloudflared**: Tunnel Cloudflare 2026.12.1 para exposição segura
 - **logrotate**: Rotação automática de logs (isolado, sem rede)
@@ -19,7 +19,7 @@ elas podem deixar a imagem presa a um patch com vulnerabilidades conhecidas.
 | Serviço | Imagem base | Dockerfile |
 | --- | --- | --- |
 | nginx | `fholzer/nginx-brotli:v1.30.9` | `containers/nginx/Dockerfile` |
-| php | `php:8.5.13-fpm-bookworm` | `containers/php/Dockerfile` |
+| php | `php:8.5.14-fpm-bookworm` | `containers/php/Dockerfile` |
 | postgresql | `postgres:18.7` | `containers/postgresql/Dockerfile` |
 | cloudflared | `cloudflare/cloudflared:2026.12.1` | `containers/cloudflare/Dockerfile` |
 | logrotate | `alpine:3.24.1` + `logrotate=3.22.0-r0` | `containers/logrotate/Dockerfile` |

@@ -1,5 +1,5 @@
 # Patch fixado: tag flutuante 8.5 pode ficar presa a uma versão vulnerável.
-FROM php:8.5.13-fpm-bookworm
+FROM php:8.5.14-fpm-bookworm
 
 # Remove /var/www/html herdado da imagem oficial e fixa /var/www como diretório de trabalho.
 # Sem isso, o bind mount pode propagar a pasta html para o host, poluindo www/.
